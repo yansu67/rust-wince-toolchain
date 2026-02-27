@@ -1,0 +1,38 @@
+{
+  "llvm-target": "armv4t-none-eabi",
+  "metadata": {
+    "description": "ARMv4T Windows CE 6.0",
+    "tier": 3,
+    "host_tools": false,
+    "std": false
+  },
+  "arch": "arm",
+  "data-layout": "e-m:e-p:32:32-Fi8-i64:64-v128:64:128-a:0:32-n32-S64",
+  "target-pointer-width": 32,
+  "os": "none",
+  "env": "",
+  "vendor": "unknown",
+  "exe-suffix": ".exe",
+  "linker-flavor": "gnu-lld",
+  "linker": "rust-lld",
+  "pre-link-args": {
+    "gnu-lld": [
+      "--entry=WinMainCRTStartup",
+      "--image-base=0x00010000",
+      "--unresolved-symbols=ignore-all",
+      "--warn-unresolved-symbols"
+    ]
+  },
+  "features": "+v4t,+soft-float,+strict-align",
+  "llvm-floatabi": "soft",
+  "max-atomic-width": 32,
+  "panic-strategy": "abort",
+  "frame-pointer": "always",
+  "has-thread-local": false,
+  "dynamic-linking": false,
+  "position-independent-executables": false,
+  "relocation-model": "static",
+  "emit-debug-gdb-scripts": false,
+  "crt-objects-fallback": "false",
+  "no-default-libraries": true
+}

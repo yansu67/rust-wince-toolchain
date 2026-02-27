@@ -1,0 +1,20 @@
+[package]
+name = "rust-wince6"
+version = "0.1.0"
+edition = "2021"
+description = "Rust cross-compilation toolchain for Windows CE 6.0"
+license = "MIT"
+
+[lib]
+name = "wince6"
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = "s"       # Optimize for size (important for CE devices)
+lto = true            # Link-time optimization
+codegen-units = 1     # Single codegen unit for better optimization
+panic = "abort"       # No unwinding on CE
+strip = true          # Strip symbols to reduce binary size
+
+[profile.dev]
+panic = "abort"       # No unwinding on CE even in debug

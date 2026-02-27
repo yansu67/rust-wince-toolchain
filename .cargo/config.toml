@@ -1,0 +1,17 @@
+# =============================================================================
+# Rust-WinCE6 Cargo Configuration
+# =============================================================================
+# Default build target: ARM Windows CE 6.0
+# Change to "targets/i586-unknown-wince.json" for x86 CE devices/emulator
+#
+# Build command:
+#   cargo +nightly build -Zjson-target-spec --release
+#   cargo +nightly build -Zjson-target-spec --example hello_ce --release
+
+[build]
+target = "targets/armv4t-unknown-wince.json"
+
+# --- Unstable features required for build-std ---
+[unstable]
+build-std = ["core", "alloc"]
+build-std-features = ["compiler-builtins-mem"]

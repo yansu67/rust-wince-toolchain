@@ -1,0 +1,16 @@
+# Rust build output
+/target/
+
+# Cloned subrepositories
+/cegcc-build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
